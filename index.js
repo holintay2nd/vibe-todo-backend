@@ -1,7 +1,11 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-require('dotenv').config();
+
+// 환경 변수 로드 (로컬 개발용)
+if (process.env.NODE_ENV !== 'production') {
+  require('dotenv').config();
+}
 
 // 라우트 import
 const todoRoutes = require('./routes/todos');
@@ -67,6 +71,10 @@ const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/todo-b
 // MongoDB 연결 함수
 const connectDB = async () => {
   try {
+    console.log('🔗 MongoDB 연결 시도 중...');
+    console.log('📍 연결 URI:', MONGODB_URI.replace(/\/\/.*@/, '//***:***@')); // 비밀번호 숨김
+    console.log('🌍 환경:', process.env.NODE_ENV || 'development');
+    
     await mongoose.connect(MONGODB_URI);
     console.log('✅ MongoDB 연결 성공!');
   } catch (error) {
