@@ -23,7 +23,8 @@ const allowedOrigins = [
   'http://localhost:5500',    // Live Server 대체 포트
   'http://127.0.0.1:3000',    // 127.0.0.1 버전
   'http://127.0.0.1:5173',    // Vite 127.0.0.1
-  'http://127.0.0.1:8080'     // Vue.js 127.0.0.1
+  'http://127.0.0.1:8080',    // Vue.js 127.0.0.1
+  'https://vibe-todo-frontend-indol.vercel.app'  // Vercel 배포 프론트엔드
 ];
 
 // 환경 변수에서 추가 origin 허용
