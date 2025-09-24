@@ -30,12 +30,17 @@ if (process.env.ALLOWED_ORIGINS) {
 
 const corsOptions = {
   origin: function (origin, callback) {
-    // 개발 환경에서는 origin이 없는 요청도 허용 (Postman, curl 등)
-    if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+    // 개발 환경에서는 모든 origin 허용
+    if (process.env.NODE_ENV === 'development') {
       callback(null, true);
     } else {
-      console.log(`🚫 CORS 차단된 origin: ${origin}`);
-      callback(new Error('CORS 정책에 의해 차단되었습니다.'));
+      // 프로덕션 환경에서는 허용된 origin만 허용
+      if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+        callback(null, true);
+      } else {
+        console.log(`🚫 CORS 차단된 origin: ${origin}`);
+        callback(new Error('CORS 정책에 의해 차단되었습니다.'));
+      }
     }
   },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
